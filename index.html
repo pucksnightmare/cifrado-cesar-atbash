@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Aplicación web educativa para cifrar y descifrar mensajes con los métodos César y Atbash usando un conjunto de caracteres personalizado." />
+  <title>Laboratorio de Cifrado César y Atbash</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <nav class="nav" aria-label="Navegación principal">
+      <span class="brand">CriptoLab Clásico</span>
+      <a href="#uso" class="nav-link">Uso</a>
+      <a href="#resultado" class="nav-link">Resultado</a>
+      <a href="#fundamento" class="nav-link">Fundamento</a>
+    </nav>
+
+    <section class="hero-content">
+      <p class="eyebrow">Criptografía clásica e histórica</p>
+      <h1>Laboratorio web de cifrado César y Atbash</h1>
+      <p class="hero-text">
+        Cifra y descifra mensajes usando un conjunto de caracteres personalizado. En modo descifrado,
+        el sistema analiza automáticamente los posibles resultados para estimar el método utilizado y,
+        cuando corresponde, el módulo César más probable.
+      </p>
+      <div class="notice" role="note">
+        <strong>Uso académico:</strong> César y Atbash son métodos históricos de sustitución simple.
+        No deben utilizarse para proteger información real.
+      </div>
+    </section>
+  </header>
+
+  <main class="layout">
+    <section id="uso" class="panel app-panel" aria-labelledby="titulo-app">
+      <div class="section-heading">
+        <p class="eyebrow">Herramienta interactiva</p>
+        <h2 id="titulo-app">Cifrado y descifrado</h2>
+        <p>
+          Ingresa primero el conjunto de caracteres base. El orden de este conjunto define cómo se aplican
+          César y Atbash.
+        </p>
+      </div>
+
+      <form id="cipherForm" class="cipher-form" novalidate>
+        <fieldset class="form-block">
+          <legend>1. Conjunto de caracteres base</legend>
+          <label for="charsetInput">Caracteres permitidos</label>
+          <textarea id="charsetInput" rows="4" spellcheck="false" aria-describedby="charsetHelp"></textarea>
+          <p id="charsetHelp" class="help-text">
+            No repitas caracteres. Si quieres cifrar espacios, signos, acentos o la Ñ, inclúyelos aquí.
+          </p>
+          <div class="button-row">
+            <button type="button" id="loadSpanishSet" class="secondary-button">Usar base sugerida para español</button>
+            <button type="button" id="clearCharset" class="ghost-button">Limpiar base</button>
+          </div>
+          <div id="charsetStatus" class="status" aria-live="polite"></div>
+        </fieldset>
+
+        <fieldset class="form-block mode-grid">
+          <legend>2. Modo de operación</legend>
+          <label class="choice-card">
+            <input type="radio" name="operation" value="encrypt" checked />
+            <span>
+              <strong>Cifrar</strong>
+              <small>Eliges el método y, si es César, el módulo.</small>
+            </span>
+          </label>
+          <label class="choice-card">
+            <input type="radio" name="operation" value="decrypt" />
+            <span>
+              <strong>Descifrar automáticamente</strong>
+              <small>El sistema estima si fue César o Atbash.</small>
+            </span>
+          </label>
+        </fieldset>
+
+        <fieldset id="encryptOptions" class="form-block">
+          <legend>3. Opciones de cifrado</legend>
+          <div class="method-grid">
+            <label class="choice-card">
+              <input type="radio" name="method" value="caesar" checked />
+              <span>
+                <strong>César</strong>
+                <small>Sustitución por desplazamiento modular.</small>
+              </span>
+            </label>
+            <label class="choice-card">
+              <input type="radio" name="method" value="atbash" />
+              <span>
+                <strong>Atbash</strong>
+                <small>Sustitución por inversión del conjunto.</small>
+              </span>
+            </label>
+          </div>
+
+          <div id="shiftGroup" class="field-inline">
+            <label for="shiftInput">Módulo / desplazamiento César</label>
+            <input id="shiftInput" type="number" value="3" step="1" />
+            <p class="help-text">
+              Puedes usar valores positivos, negativos o mayores que el tamaño del conjunto. El sistema los ajusta con módulo matemático.
+            </p>
+          </div>
+        </fieldset>
+
+        <fieldset class="form-block">
+          <legend>4. Texto de entrada</legend>
+          <label for="messageInput">Oración o mensaje</label>
+          <textarea id="messageInput" rows="7" placeholder="Escribe aquí el texto que quieres cifrar o descifrar..."></textarea>
+          <p class="help-text">
+            Los caracteres que no existan en la base se conservarán sin modificación para evitar pérdida de información.
+          </p>
+        </fieldset>
+
+        <div class="button-row sticky-actions">
+          <button type="submit" class="primary-button">Procesar texto</button>
+          <button type="button" id="copyResult" class="secondary-button">Copiar resultado</button>
+          <button type="button" id="resetForm" class="ghost-button">Reiniciar</button>
+        </div>
+      </form>
+    </section>
+
+    <aside id="resultado" class="panel result-panel" aria-labelledby="titulo-resultado">
+      <div class="section-heading">
+        <p class="eyebrow">Salida del sistema</p>
+        <h2 id="titulo-resultado">Resultado</h2>
+      </div>
+
+      <div id="resultMeta" class="result-meta">
+        <p class="empty-state">Procesa un texto para ver aquí el método, módulo y nivel de confianza.</p>
+      </div>
+
+      <label for="resultOutput">Texto resultante</label>
+      <textarea id="resultOutput" rows="10" readonly placeholder="Aquí aparecerá el resultado..."></textarea>
+
+      <div id="analysisDetails" class="analysis-details" aria-live="polite"></div>
+    </aside>
+
+    <section id="fundamento" class="panel info-panel">
+      <div class="section-heading">
+        <p class="eyebrow">Base académica</p>
+        <h2>Fundamento criptográfico</h2>
+      </div>
+
+      <div class="info-grid">
+        <article class="info-card">
+          <h3>Cifrado César</h3>
+          <p>
+            Es un cifrado de sustitución en el que cada carácter se reemplaza por otro ubicado cierto número de posiciones
+            adelante o atrás dentro de un conjunto ordenado. Su seguridad es muy baja porque existen pocos desplazamientos posibles.
+          </p>
+        </article>
+
+        <article class="info-card">
+          <h3>Cifrado Atbash</h3>
+          <p>
+            Invierte el conjunto de caracteres: el primer símbolo se sustituye por el último, el segundo por el penúltimo,
+            y así sucesivamente. No usa clave variable, por lo que su transformación es completamente predecible.
+          </p>
+        </article>
+
+        <article class="info-card">
+          <h3>Al-Kindi y el análisis de frecuencias</h3>
+          <p>
+            Al-Kindi demostró que los cifrados de sustitución simple pueden atacarse comparando la frecuencia de los símbolos
+            cifrados con los patrones comunes del idioma original. Esta idea es la base del análisis automático incluido aquí.
+          </p>
+        </article>
+
+        <article class="info-card warning-card">
+          <h3>Limitación de seguridad</h3>
+          <p>
+            Esta herramienta es educativa. César y Atbash no ofrecen protección moderna: pueden romperse por fuerza bruta,
+            reconocimiento de patrones o análisis estadístico del lenguaje.
+          </p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>
+      Proyecto académico de criptografía clásica. Código documentado para revisión digital en pantalla.
+    </p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

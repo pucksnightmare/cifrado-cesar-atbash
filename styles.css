@@ -1,0 +1,467 @@
+/*
+  Estilos principales de la aplicación.
+  El objetivo del diseño es que la herramienta se vea como un producto web real:
+  clara, responsiva, accesible y fácil de revisar desde pantalla.
+*/
+
+:root {
+  --bg: #0f172a;
+  --panel: #111c33;
+  --panel-soft: #17233d;
+  --text: #e5edf8;
+  --muted: #a9b7cc;
+  --accent: #67e8f9;
+  --accent-strong: #22d3ee;
+  --warning: #fbbf24;
+  --danger: #fb7185;
+  --success: #86efac;
+  --border: rgba(226, 232, 240, 0.14);
+  --shadow: 0 24px 70px rgba(0, 0, 0, 0.35);
+  --radius-lg: 28px;
+  --radius-md: 18px;
+  --radius-sm: 12px;
+  --max-width: 1180px;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(circle at top left, rgba(34, 211, 238, 0.18), transparent 34rem),
+    radial-gradient(circle at 80% 10%, rgba(129, 140, 248, 0.14), transparent 28rem),
+    var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+button,
+textarea,
+input {
+  font: inherit;
+}
+
+textarea,
+input[type="number"] {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: rgba(15, 23, 42, 0.72);
+  color: var(--text);
+  padding: 0.95rem 1rem;
+  outline: none;
+  transition: border-color 180ms ease, box-shadow 180ms ease, background 180ms ease;
+}
+
+textarea:focus,
+input[type="number"]:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px rgba(103, 232, 249, 0.16);
+  background: rgba(15, 23, 42, 0.94);
+}
+
+textarea {
+  min-height: 7rem;
+  resize: vertical;
+}
+
+label,
+legend {
+  font-weight: 700;
+}
+
+legend {
+  margin-bottom: 0.8rem;
+}
+
+.hero {
+  padding: 1.2rem 1rem 2.5rem;
+}
+
+.nav {
+  max-width: var(--max-width);
+  margin: 0 auto 2rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.brand {
+  margin-right: auto;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+}
+
+.nav-link {
+  color: var(--muted);
+  text-decoration: none;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  padding: 0.45rem 0.8rem;
+  transition: color 180ms ease, border-color 180ms ease, background 180ms ease;
+}
+
+.nav-link:hover,
+.nav-link:focus {
+  color: var(--text);
+  border-color: var(--border);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.hero-content {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 3rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, rgba(17, 28, 51, 0.92), rgba(23, 35, 61, 0.78));
+  box-shadow: var(--shadow);
+}
+
+.eyebrow {
+  margin: 0 0 0.5rem;
+  color: var(--accent);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.13em;
+  font-size: 0.78rem;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  max-width: 820px;
+  font-size: clamp(2.2rem, 7vw, 5.5rem);
+  line-height: 0.95;
+  letter-spacing: -0.07em;
+  margin-bottom: 1.2rem;
+}
+
+h2 {
+  font-size: clamp(1.6rem, 3vw, 2.25rem);
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+}
+
+h3 {
+  font-size: 1.15rem;
+}
+
+.hero-text {
+  max-width: 850px;
+  color: var(--muted);
+  font-size: 1.08rem;
+}
+
+.notice {
+  margin-top: 1.5rem;
+  max-width: 880px;
+  padding: 1rem 1.1rem;
+  border: 1px solid rgba(251, 191, 36, 0.36);
+  border-radius: var(--radius-md);
+  background: rgba(251, 191, 36, 0.09);
+  color: #fde68a;
+}
+
+.layout {
+  width: min(var(--max-width), calc(100% - 2rem));
+  margin: 0 auto 2rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.85fr);
+  gap: 1.2rem;
+}
+
+.panel {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: rgba(17, 28, 51, 0.78);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(18px);
+}
+
+.app-panel,
+.result-panel,
+.info-panel {
+  padding: 1.5rem;
+}
+
+.result-panel {
+  align-self: start;
+  position: sticky;
+  top: 1rem;
+}
+
+.info-panel {
+  grid-column: 1 / -1;
+}
+
+.section-heading {
+  margin-bottom: 1.4rem;
+}
+
+.section-heading p:last-child {
+  color: var(--muted);
+}
+
+.cipher-form {
+  display: grid;
+  gap: 1rem;
+}
+
+.form-block {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 1.1rem;
+  background: rgba(23, 35, 61, 0.58);
+}
+
+.mode-grid,
+.method-grid,
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.choice-card {
+  display: flex;
+  gap: 0.8rem;
+  min-height: 92px;
+  align-items: flex-start;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: rgba(15, 23, 42, 0.42);
+  cursor: pointer;
+  transition: border-color 180ms ease, transform 180ms ease, background 180ms ease;
+}
+
+.choice-card:hover,
+.choice-card:has(input:checked) {
+  border-color: rgba(103, 232, 249, 0.62);
+  background: rgba(103, 232, 249, 0.08);
+}
+
+.choice-card:hover {
+  transform: translateY(-1px);
+}
+
+.choice-card input {
+  margin-top: 0.25rem;
+  accent-color: var(--accent-strong);
+}
+
+.choice-card small {
+  display: block;
+  color: var(--muted);
+  margin-top: 0.2rem;
+}
+
+.field-inline {
+  margin-top: 1rem;
+}
+
+.help-text {
+  color: var(--muted);
+  font-size: 0.92rem;
+  margin: 0.55rem 0 0;
+}
+
+.button-row {
+  display: flex;
+  gap: 0.7rem;
+  flex-wrap: wrap;
+  margin-top: 0.85rem;
+}
+
+.primary-button,
+.secondary-button,
+.ghost-button {
+  border: 0;
+  border-radius: 999px;
+  padding: 0.82rem 1.1rem;
+  cursor: pointer;
+  font-weight: 800;
+  transition: transform 180ms ease, filter 180ms ease, background 180ms ease, border-color 180ms ease;
+}
+
+.primary-button {
+  background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+  color: #082f49;
+}
+
+.secondary-button {
+  background: rgba(103, 232, 249, 0.12);
+  color: var(--accent);
+  border: 1px solid rgba(103, 232, 249, 0.25);
+}
+
+.ghost-button {
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+.primary-button:hover,
+.secondary-button:hover,
+.ghost-button:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+}
+
+.sticky-actions {
+  position: sticky;
+  bottom: 1rem;
+  padding: 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: rgba(15, 23, 42, 0.84);
+  backdrop-filter: blur(16px);
+}
+
+.status {
+  margin-top: 0.7rem;
+  font-size: 0.92rem;
+}
+
+.status.ok {
+  color: var(--success);
+}
+
+.status.error {
+  color: var(--danger);
+}
+
+.result-meta {
+  display: grid;
+  gap: 0.7rem;
+  margin-bottom: 1rem;
+}
+
+.meta-card,
+.analysis-details {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: rgba(15, 23, 42, 0.44);
+  padding: 1rem;
+}
+
+.meta-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.meta-item {
+  padding: 0.8rem;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.meta-label {
+  display: block;
+  color: var(--muted);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.meta-value {
+  display: block;
+  font-weight: 900;
+  margin-top: 0.2rem;
+}
+
+.empty-state {
+  color: var(--muted);
+  margin: 0;
+}
+
+.analysis-details {
+  margin-top: 1rem;
+  color: var(--muted);
+  font-size: 0.94rem;
+}
+
+.analysis-details ol {
+  margin: 0.4rem 0 0;
+  padding-left: 1.2rem;
+}
+
+.info-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.info-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 1.1rem;
+  background: rgba(15, 23, 42, 0.44);
+}
+
+.info-card p {
+  color: var(--muted);
+  margin-bottom: 0;
+}
+
+.warning-card {
+  border-color: rgba(251, 191, 36, 0.36);
+}
+
+.footer {
+  width: min(var(--max-width), calc(100% - 2rem));
+  margin: 0 auto 2rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+@media (max-width: 920px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .result-panel {
+    position: static;
+  }
+
+  .info-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .hero-content,
+  .app-panel,
+  .result-panel,
+  .info-panel {
+    padding: 1rem;
+  }
+
+  .mode-grid,
+  .method-grid,
+  .info-grid,
+  .meta-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .nav {
+    align-items: flex-start;
+  }
+
+  .brand {
+    width: 100%;
+  }
+}
