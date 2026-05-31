@@ -1,4 +1,6 @@
 /*
+  Versión scroll-fix 2: elimina comportamientos sticky para evitar superposición al hacer scroll.
+
   Estilos principales de la aplicación.
   El objetivo del diseño es que la herramienta se vea como un producto web real:
   clara, responsiva, accesible y fácil de revisar desde pantalla.
@@ -200,8 +202,14 @@ h3 {
 
 .result-panel {
   align-self: start;
-  position: sticky;
-  top: 1rem;
+  position: static !important;
+  top: auto !important;
+  z-index: auto !important;
+  /*
+    Versión scroll-fix 2:
+    Se fuerza position: static para que el recuadro de resultados siempre se mueva
+    con el flujo normal de la página y no pueda quedar pegado ni superpuesto.
+  */
 }
 
 .info-panel {
@@ -323,8 +331,8 @@ h3 {
 }
 
 .sticky-actions {
-  position: sticky;
-  bottom: 1rem;
+  position: static;
+  bottom: auto;
   padding: 0.8rem;
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
@@ -464,4 +472,14 @@ h3 {
   .brand {
     width: 100%;
   }
+}
+
+
+/* Refuerzo final contra cualquier estilo antiguo en caché o regla heredada. */
+#resultado,
+.result-panel {
+  position: static !important;
+  top: auto !important;
+  bottom: auto !important;
+  z-index: auto !important;
 }
